@@ -1,5 +1,6 @@
 package com.example.restaurantmanagementsystem.view;
 
+import com.example.restaurantmanagementsystem.util.GetAssets;
 import com.example.restaurantmanagementsystem.util.SceneSize;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,9 +14,9 @@ import static com.example.restaurantmanagementsystem.view.component.CardComponen
 
 public class MainScene {
     Stage stage;
-    String adminIcon = "C:\\Users\\DCS\\Desktop\\assets\\admin.png";
-    String reservationIcon = "C:\\Users\\DCS\\Desktop\\assets\\reservation.png";
-    String menuIcon = "C:\\Users\\DCS\\Desktop\\assets\\menu.png";
+    String adminIcon = GetAssets.getAsset("admin.png");
+    String reservationIcon = GetAssets.getAsset("reservationScene.png");
+    String menuIcon = GetAssets.getAsset("menu.png");
 
     StackPane reservationCard = Card(reservationIcon, "Reservation");
     StackPane menuIconCard = Card(menuIcon, "Menu");
