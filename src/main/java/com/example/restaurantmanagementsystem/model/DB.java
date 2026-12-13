@@ -12,7 +12,7 @@ public class DB {
             Class.forName("oracle.jdbc.driver.OracleDriver");
 
             String url = "jdbc:oracle:thin:@localhost:1521:XE"; // Corrected URL
-            String user = "RESTAURANT";
+            String user = "RES";
             String password = "123";
 
             con = DriverManager.getConnection(url, user, password);

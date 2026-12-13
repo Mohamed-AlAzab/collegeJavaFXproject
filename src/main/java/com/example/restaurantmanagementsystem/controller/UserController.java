@@ -32,7 +32,10 @@ public class UserController {
             if(User.staff(email) == 2){
                 stage.setScene(new AdminScene(stage).getScene());
             } else if (User.staff(email) == 1) {
-                stage.setScene(new EmployeeScene(stage, getEmployeeID(email)).getScene());
+                Integer employeeId = getEmployeeID(email);
+                stage.setScene(employeeId != null
+                        ? new EmployeeScene(stage, employeeId).getScene()
+                        : new MainScene(stage).getScene());
             } else {
                 stage.setScene(new MainScene(stage).getScene());
             }

@@ -142,7 +142,7 @@ public class EmployeeMainScene extends Application {
         TextField nameField = new TextField();
         nameField.setPrefWidth(300);
         ComboBox<String> roleCombo = new ComboBox<>();
-        roleCombo.getItems().addAll("Chef", "Manager", "Waiter", "Delivery", "Kitchen Assistant");
+        roleCombo.getItems().addAll("Chef", "Manager", "Waiter", "Delivery Person", "Kitchen Assistant");
         roleCombo.setPrefWidth(300);
         roleCombo.setPromptText("Select Role");
 
@@ -235,7 +235,7 @@ public class EmployeeMainScene extends Application {
                     case "Kitchen Assistant":
                         hoursField.requestFocus();
                         break;
-                    case "Delivery":
+                    case "Delivery Person":
                         ordersField.requestFocus();
                         break;
                 }

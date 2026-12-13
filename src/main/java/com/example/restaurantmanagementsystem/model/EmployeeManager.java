@@ -75,6 +75,12 @@ public class EmployeeManager {
 
             pst.setInt(11, employee.getUserId());
             pst.executeUpdate();
+            try (PreparedStatement idStatement = conn.prepareStatement("SELECT ID FROM EMPLOYEES WHERE USER_ID = ?")) {
+                idStatement.setInt(1, employee.getUserId());
+                try (ResultSet resultSet = idStatement.executeQuery()) {
+                    if (resultSet.next()) employee.setId(resultSet.getInt(1));
+                }
+            }
             addToStaff(getEmail(employee.getUserId()));
             operationHistory.push(new Operation("ADD", employee, getEmail(employee.getUserId())));
         } catch (SQLException ex) {
@@ -94,8 +100,8 @@ public class EmployeeManager {
                  PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setInt(1, id);
                 pst.executeUpdate();
-                removeFromStaff(getEmail(id));
-                operationHistory.push(new Operation("DELETE", employeeToRemove, getEmail(employeeToRemove.getId())));
+                removeFromStaff(getEmail(employeeToRemove.getUserId()));
+                operationHistory.push(new Operation("DELETE", employeeToRemove, getEmail(employeeToRemove.getUserId())));
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
